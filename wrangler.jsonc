@@ -1,6 +1,6 @@
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
-	"name": "Blisscore",
+	"name": "blisscore",
 	"main": "worker/index.ts",
 	"compatibility_date": "2026-06-05",
 	"assets": {
@@ -23,14 +23,14 @@
 	"d1_databases": [
 		{
 			"binding": "DB",
-			"database_name": "Blisscore",
+			"database_name": "blisscore",
 			"database_id": "cb763b85-8d55-4c72-8468-b2b62912c93c"
 		}
 	],
 	"r2_buckets": [
 		{
 			"binding": "UPLOADS",
-			"bucket_name": "Blisscore-uploads"
+			"bucket_name": "blisscore-uploads"
 		}
 	]
 	// ANTHROPIC_API_KEY is a SECRET, not a var. Set it with:
