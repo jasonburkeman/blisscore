@@ -9,6 +9,7 @@ interface Env {
   UPLOADS: R2Bucket;       // wired now, used in later milestones
   ANTHROPIC_API_KEY: string; // set via: wrangler secret put ANTHROPIC_API_KEY
   MODEL: string;           // e.g. "claude-sonnet-4-6" (cheap lane for chat)
+  DEV_NO_ACCESS?: string;  // local-only bypass for Cloudflare Access; set via .dev.vars, never in wrangler.jsonc
 }
 
 const ANTHROPIC_URL = "https://api.anthropic.com/v1/messages";
@@ -22,7 +23,9 @@ export default {
       // copy of this header and sets it only after a successful login, so behind
       // Access it is trustworthy. Hardening note: later, verify the
       // Cf-Access-Jwt-Assertion JWT against your team's public keys.
-      const email = request.headers.get("Cf-Access-Authenticated-User-Email");
+      const email =
+        request.headers.get("Cf-Access-Authenticated-User-Email") ??
+        (env.DEV_NO_ACCESS === "1" ? "dev@localhost" : null);
       if (!email) {
         return Response.json({ error: "Unauthorized" }, { status: 401 });
       }
